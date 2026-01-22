@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-LCextractor is a Go application for viewing and processing 16-bit grayscale PNG images. It uses the Fyne GUI toolkit for display and includes utilities for image matrix operations commonly used in scientific/astronomical image processing (light curve extraction context suggested by the name).
+Gray16viewer is a Go application for viewing and processing 16-bit grayscale PNG images. 
+It uses the Fyne GUI toolkit for display of image matrices 
+commonly used in scientific/astronomical image processing.
 
 ## Build and Run Commands
 
@@ -23,14 +25,10 @@ go run . occultImage16bit.png
 
 **main.go** - Entry point and GUI setup
 - `readGray16PNG()` - Loads 16-bit grayscale PNG into a float64 matrix
-- Creates a Fyne window to display the processed image
+- Creates a Fyne window with interactive black/white level controls (spinners) for adjusting contrast
 
 **imageFuncs.go** - Image processing utilities
-- `MatrixToGray16Data()` - Converts float64 matrix to 16-bit grayscale with fixed scaling
-- `MatrixToGrayViewPercentile()` - Converts matrix to 8-bit with percentile-based contrast stretch (used for display)
-- `interpolate()` - Bilinear interpolation for subpixel sampling
-- Various matrix/complex number utilities for image transformations
-- PNG save functions: `SaveGrayPNG()`, `SaveGray16PNG()`
+- `MatrixToGrayViewLevels()` - Converts float64 matrix to 8-bit grayscale using absolute black/white levels for contrast control
 
 ## Key Dependencies
 
@@ -40,5 +38,5 @@ go run . occultImage16bit.png
 ## Data Flow
 
 1. Load PNG → 2D float64 matrix (preserving 16-bit precision)
-2. Apply percentile stretch for visualization
+2. Apply black/white level stretch for visualization (user-adjustable via spinners)
 3. Display in Fyne canvas with ImageFillContain mode
